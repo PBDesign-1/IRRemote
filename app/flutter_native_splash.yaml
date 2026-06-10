@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#000000" #Background color of the splash screen
+  color_dark: "#000000" #Background color of the splash screen in dark mode
+  icon_background_color: "#000000" #Background color of the icon
+  # image: assets/app_icon.png
+  android: true 
+  ios: true
+
+  android_12: #Important for higher android versions
+    color: "#000000"
+    color_dark: "#000000"
+    icon_background_color: "#000000"
+    icon_background_color_dark:  "#000000"

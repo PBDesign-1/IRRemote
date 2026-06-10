@@ -1,6 +1,6 @@
-import 'package:IRRemote/widgets/send_code_widget.dart';
+import 'package:ir32/widgets/send_code_widget.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:IRRemote/types/ir_protocol_catalog.dart';
+import 'package:ir32/types/ir_protocol_catalog.dart';
 import 'package:sqflite/sqflite.dart' as sql;
 import 'package:path/path.dart' as path;
 import 'package:sqflite/sqlite_api.dart';

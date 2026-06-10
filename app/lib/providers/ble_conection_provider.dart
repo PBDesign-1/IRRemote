@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:IRRemote/types/ble_state.dart';
-import 'package:IRRemote/widgets/send_code_widget.dart';
+import 'package:ir32/types/ble_state.dart';
+import 'package:ir32/widgets/send_code_widget.dart';
 
 const serviceUUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
 const characteristicUUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
@@ -90,20 +90,23 @@ class ConnectionNotifier extends StateNotifier<BleState> {
 
     bool foundDevice = false;
 
-    final subscription = FlutterBluePlus.onScanResults.listen((results) {
-      if (results.isNotEmpty) {
-        final ScanResult r = results.last;
-        foundDevice = true;
+    final subscription = FlutterBluePlus.onScanResults.listen(
+      (results) {
+        if (results.isNotEmpty) {
+          final ScanResult r = results.last;
+          foundDevice = true;
 
-        state = state.copyWith(
-          device: r.device,
-          status: BleStatus.found,
-          clearError: true,
-        );
-      }
-    }, onError: (error) {
-      _setError('Scan failed: ${_formatError(error)}');
-    });
+          state = state.copyWith(
+            device: r.device,
+            status: BleStatus.found,
+            clearError: true,
+          );
+        }
+      },
+      onError: (error) {
+        _setError('Scan failed: ${_formatError(error)}');
+      },
+    );
 
     FlutterBluePlus.cancelWhenScanComplete(subscription);
 
@@ -157,20 +160,22 @@ class ConnectionNotifier extends StateNotifier<BleState> {
     device.cancelWhenDisconnected(subscription, delayed: true, next: true);
 
     try {
-      await device.connect(license: License.free).timeout(
-        connectTimeout,
-        onTimeout: () async {
-          if (device.isConnected) {
-            try {
-              await device.disconnect();
-            } catch (_) {}
-          }
+      await device
+          .connect(license: License.free)
+          .timeout(
+            connectTimeout,
+            onTimeout: () async {
+              if (device.isConnected) {
+                try {
+                  await device.disconnect();
+                } catch (_) {}
+              }
 
-          throw TimeoutException(
-            'Connection timed out after ${connectTimeout.inSeconds} seconds',
+              throw TimeoutException(
+                'Connection timed out after ${connectTimeout.inSeconds} seconds',
+              );
+            },
           );
-        },
-      );
 
       final services = await device.discoverServices().timeout(connectTimeout);
       BluetoothCharacteristic? found;

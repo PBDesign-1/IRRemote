@@ -1,4 +1,4 @@
-import 'package:IRRemote/providers/ble_conection_provider.dart';
+import 'package:ir32/providers/ble_conection_provider.dart';
 import 'package:flutter/material.dart';
 
 class NotConnectedWidget extends StatelessWidget {

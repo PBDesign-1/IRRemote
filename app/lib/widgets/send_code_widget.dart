@@ -1,6 +1,6 @@
-import 'package:IRRemote/widgets/add_code_dialog.dart';
+import 'package:ir32/widgets/add_code_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:IRRemote/types/ir_protocol_catalog.dart';
+import 'package:ir32/types/ir_protocol_catalog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -13,7 +13,7 @@ class IRCode {
   final String? id;
 
   String get command {
-    return "$protocol,$hex,$bits";
+    return "${protocol.name},$hex,$bits";
   }
 
   int get bits {
@@ -124,7 +124,8 @@ class _SendCodeScreenState extends ConsumerState<SendCodeScreen> {
                   key: const Key("HexCode"),
                   controller: hexController,
                   decoration: const InputDecoration(label: Text("Hex code")),
-                  onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+                  onTapOutside: (_) =>
+                      FocusManager.instance.primaryFocus?.unfocus(),
                   keyboardType: TextInputType.text,
                 ),
                 const SizedBox(height: 50),

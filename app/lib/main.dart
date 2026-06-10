@@ -1,4 +1,4 @@
-import 'package:IRRemote/screens/connect_screen.dart';
+import 'package:ir32/screens/connect_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

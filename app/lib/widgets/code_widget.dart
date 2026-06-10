@@ -1,6 +1,6 @@
-import 'package:IRRemote/providers/ble_conection_provider.dart';
-import 'package:IRRemote/providers/code_storage.dart';
-import 'package:IRRemote/widgets/send_code_widget.dart';
+import 'package:ir32/providers/ble_conection_provider.dart';
+import 'package:ir32/providers/code_storage.dart';
+import 'package:ir32/widgets/send_code_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

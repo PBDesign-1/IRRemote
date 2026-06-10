@@ -1,10 +1,10 @@
-import 'package:IRRemote/providers/ble_conection_provider.dart';
-import 'package:IRRemote/widgets/code_storage.dart';
-import 'package:IRRemote/widgets/error_widget.dart';
-import 'package:IRRemote/widgets/loading_widget.dart';
-import 'package:IRRemote/widgets/not_connected_widget.dart';
-import 'package:IRRemote/widgets/send_code_widget.dart';
-import 'package:IRRemote/types/ble_state.dart';
+import 'package:ir32/providers/ble_conection_provider.dart';
+import 'package:ir32/widgets/code_storage.dart';
+import 'package:ir32/widgets/error_widget.dart';
+import 'package:ir32/widgets/loading_widget.dart';
+import 'package:ir32/widgets/not_connected_widget.dart';
+import 'package:ir32/widgets/send_code_widget.dart';
+import 'package:ir32/types/ble_state.dart';
 import 'package:flutter/material.dart' hide ConnectionState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

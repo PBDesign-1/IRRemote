@@ -5,7 +5,7 @@
 #include <IRsend.h>
 #include <IRutils.h>
 
-const uint16_t kIrLed = 4;
+const uint16_t kIrLed = 2;
 IRsend irsend(kIrLed);
 
 #define SERVICE_UUID "4fafc201-1fb5-459e-8fcc-c5c9c331914b"

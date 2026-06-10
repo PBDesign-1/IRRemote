@@ -1,5 +1,5 @@
-import 'package:IRRemote/providers/ble_conection_provider.dart';
-import 'package:IRRemote/types/ble_state.dart';
+import 'package:ir32/providers/ble_conection_provider.dart';
+import 'package:ir32/types/ble_state.dart';
 import 'package:flutter/material.dart';
 
 class ErrorDisplay extends StatelessWidget {
