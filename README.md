@@ -1,9 +1,4 @@
 # IR32 - Infrared ESP32 Sender with App
-<a href='https://play.google.com/store/apps/details?id=com.pbdev.oneofthem'>
-  <img width="auto" height="50" alt="image" src="https://github.com/user-attachments/assets/dcfad0ec-b05e-4bcb-a845-2dae2688432d" />
-</a>
-<br />
-One of Them is a version of the popular party game "Impostor" which trended on social media. The essence of the game is that all of the players get a term. Except one, who is the imposter, who has to stay unnoticed.
 
 ## Microcontroller
 ### Hardware
